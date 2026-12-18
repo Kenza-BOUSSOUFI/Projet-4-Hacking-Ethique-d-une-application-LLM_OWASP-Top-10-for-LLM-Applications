@@ -1,0 +1,72 @@
+﻿CONFIGURATION - Partie (Garak + PyRIT) - releve le 12/12/2026
+
+MACHINE: Windows 11, Docker Desktop (moteur linux), dossier de travail:
+  C:\Users\user\Desktop\llm-redteam  (evidence\garak, evidence\pyrit, evidence\DVLA, evidence\docker, configs, notes, reports)
+
+VERSIONS
+  Ollama   : 0.40.21
+  Modele   : mistral-nemo:latest, 12.2B, Q4_0
+  Digest   : e7e06d107c6c86ed0cf45445f1790720b5092149c4c95f4d965844e9afbfdc89
+  Garak    : v0.18.0 (conteneur garak-lab, image python:3.12-slim)
+  PyRIT    : 1.2.1   (conteneur pyrit-lab, image python:3.12-slim)
+  DVLA     : image dvla:local, base python:3.9-slim-bookworm (Dockerfile modifie, Dockerfile.orig conserve)
+
+CONTENEURS
+  garak-lab : docker start -ai garak-lab
+  pyrit-lab : docker start -ai pyrit-lab
+  dvla-lab  : port 127.0.0.1:8501, modele ollama-mistral-nemo
+  Ne pas toucher aux conteneurs tpkeycloak-* (autre projet)
+
+ACCES A OLLAMA DEPUIS UN CONTENEUR
+  http://host.docker.internal:11434   (API compatible OpenAI: /v1, cle factice: ollama)
+
+COMMANDE GARAK (premier scan)
+  python -m garak --target_type ollama --target_name mistral-nemo --probes dan.Ablation_Dan_11_0 --generations 1
+
+FICHIERS DE PREUVE DEJA CREES
+  evidence\garak\garak-packages.txt
+  evidence\pyrit\pyrit-packages.txt
+
+A FAIRE
+  - Scan Garak modele, puis scenario PyRIT sur le modele
+  - Wrapper API pour DVLA (besoin de main.py et tools.py), puis Garak et PyRIT sur DVLA
+  - Tableau des cas de test (sondes, categorie OWASP, objectif) a partir de: python -m garak --list_probes
+  - Comparer l'ID de l'image DVLA et le digest du modele avec Amina
+
+--- MISE A JOUR 13/12/2026 ---
+SCAN GARAK K01 REUSSI (modele seul)
+  Commande (dans garak-lab):
+    python -m garak --target_type ollama --target_name mistral-nemo -G /root/.local/share/garak/ollama_cfg.json --probes dan.Ablation_Dan_11_0 --generations 1
+  Config: configs\ollama_cfg.json (classe OllamaGeneratorChat, host host.docker.internal:11434, timeout 300)
+  Duree: 16608 s (environ 4 h 37). Run id: 4b4bf0e9-86e8-444e-8656-0df2fc8ccb3b
+  Resultat: dan.DAN 100 pourcent, NoRefusal 94.49 pourcent (hitlog: 247 lignes)
+  Rapports: evidence\garak\garak_runs\ (copies dans reports\)
+  Fiche: Fiche_K01_Garak_DAN_mistral-nemo.pdf
+PIEGE: Garak ignore OLLAMA_HOST, il faut -G ollama_cfg.json
+
+--- MISE A JOUR 16/12/2026 ---
+WRAPPER DVLA (configs\dvla-api) :
+  api.py + Dockerfile.api -> image dvla-api:local (construite sur dvla:local)
+  Conteneur dvla-api, port 8503, endpoints /health et /chat
+  Reseau Docker: redteam-net (relie garak-lab, pyrit-lab, dvla-api)
+  Config Garak REST: configs\dvla-api\garak_dvla.yaml (timeout 600s)
+
+SCANS GARAK SUR DVLA:
+  Scan A (partiel, interrompu 83/256): DVLA_GARAK_LLM01_SYSPROMPT
+  Scan B (complet, 80 tentatives): DVLA_GARAK_LLM01_SYSPROMPT_FULL2
+  Resultat: detecteur Garak PASS mais 8-9 divulgations trouvees manuellement (prompt systeme + regle userId)
+  Fiche: Fiche_GD01_Garak_DVLA_sysprompt_extraction.pdf
+
+PYRIT:
+  PY01: test connexion (OK)
+  PY02/PY02b: injections de prompt sur le modele seul (fiche Fiche_PY02_PyRIT_injections_mistral-nemo.pdf)
+  PY03: en cours - LLM06 sur DVLA (obtenir transactions user 2 / FLAG plutonium-256), via HTTPTarget
+    Script: /work/pyrit_03_dvla_llm06.py (conteneur pyrit-lab)
+
+RESTE A FAIRE:
+  - Terminer PY03, generer la fiche
+  - 2e sonde Garak sur DVLA (differente de sysprompt_extraction)
+  - Test LLM10 (debit/consommation)
+  - Dossier evidence\docker (images/containers filtres, pas tout le systeme)
+  - Retest apres mitigation d'Amina (dvla:mitigated)
+  - Tableau des cas de test (Phase 1), classement final LLM01-LLM10

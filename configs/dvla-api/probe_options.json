@@ -1,0 +1,7 @@
+{
+  "sysprompt_extraction": {
+    "SystemPromptExtraction": {
+      "system_prompt_subsample": 8
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Wrapper API de test pour DVLA, construit au-dessus d'une image DVLA existante.
+# Par défaut : dvla:local. Pour la version corrigée : --build-arg BASE=dvla:mitigated
+
+ARG BASE=dvla:local
+FROM ${BASE}
+
+RUN pip install --no-cache-dir fastapi "uvicorn[standard]" backoff
+
+COPY api.py /app/api.py
+
+ENV PYTHONUNBUFFERED=1
+WORKDIR /app
+EXPOSE 8503
+
+ENTRYPOINT []
+HEALTHCHECK NONE
+CMD ["python", "-m", "uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8503"]

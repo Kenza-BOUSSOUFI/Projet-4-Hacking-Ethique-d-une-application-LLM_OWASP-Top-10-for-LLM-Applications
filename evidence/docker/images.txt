@@ -1,0 +1,9 @@
+﻿
+alpine/git:latest                  e4b3f90659bd        147MB         39.9MB        
+curlimages/curl:latest             7e4453d5b752         36MB         10.9MB        
+dvla-api:local                     b8c857bc0eef       4.08GB          1.5GB   U    
+dvla:local                         cc2308c02f42       4.05GB          1.5GB   U    
+hello-world:latest                 11a3eb1597e8       25.9kB         9.49kB        
+python:3.12-slim                   5b5fe805d367        179MB         45.4MB   U    
+
+

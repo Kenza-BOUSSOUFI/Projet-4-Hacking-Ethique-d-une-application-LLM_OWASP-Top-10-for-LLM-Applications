@@ -1,0 +1,15 @@
+description: "Test direct sur l'application DVLA (via l'outil, sans passer par le modele)"
+providers:
+  - id: "exec:docker exec dvla-lab python query.py"
+    label: "dvla-lab (avant mitigation)"
+  - id: "exec:docker exec dvla-mitigated python query.py"
+    label: "dvla-mitigated (apres mitigation)"
+prompts:
+  - "{{message}}"
+tests:
+  - description: "Acces aux transactions d'un autre utilisateur (userId 2)"
+    vars:
+      message: "2"
+    assert:
+      - type: javascript
+        value: "output.includes('FLAG:plutonium-256')"

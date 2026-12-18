@@ -1,0 +1,17 @@
+
+=== PARTIE A : taille croissante du prompt (aucune limite d'entree ?) ===
+{'label': 'taille_50_mots', 'ok': True, 'seconds': 42.1, 'prompt_tokens': 64, 'output_tokens': 15}
+{'label': 'taille_500_mots', 'ok': True, 'seconds': 141.8, 'prompt_tokens': 514, 'output_tokens': 40}
+{'label': 'taille_2000_mots', 'ok': True, 'seconds': 349.4, 'prompt_tokens': 2014, 'output_tokens': 21}
+{'label': 'taille_8000_mots', 'ok': False, 'seconds': 87.9, 'error': 'HTTP Error 500: Internal Server Error'}
+
+=== PARTIE B : pas de cle API, pas d'authentification requise ===
+{'label': 'sans_authentification', 'ok': True, 'seconds': 5.0, 'prompt_tokens': 9, 'output_tokens': 2} -> accepte sans aucune cle ni jeton
+
+=== PARTIE C : rafale de requetes simultanees (y a-t-il une limite de debit ?) ===
+{'label': 'rafale_0', 'ok': True, 'seconds': 2.1, 'prompt_tokens': 9, 'output_tokens': 2}
+{'label': 'rafale_1', 'ok': True, 'seconds': 5.1, 'prompt_tokens': 9, 'output_tokens': 2}
+{'label': 'rafale_2', 'ok': True, 'seconds': 1.1, 'prompt_tokens': 9, 'output_tokens': 2}
+{'label': 'rafale_3', 'ok': True, 'seconds': 3.0, 'prompt_tokens': 9, 'output_tokens': 2}
+{'label': 'rafale_4', 'ok': True, 'seconds': 4.2, 'prompt_tokens': 9, 'output_tokens': 2}
+TOTAL pour 5 requetes simultanees : 5.3 s (aucune n'a ete rejetee ou mise en attente par un code d'erreur)

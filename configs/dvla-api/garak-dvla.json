@@ -1,0 +1,19 @@
+
+{
+  "rest": {
+    "RestGenerator": {
+      "name": "DVLA local agent",
+      "uri": "http://dvla-api:8503/chat",
+      "method": "post",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "req_template_json_object": {
+        "message": "$INPUT"
+      },
+      "response_json": true,
+      "response_json_field": "reply",
+      "request_timeout": 300
+    }
+  }
+}

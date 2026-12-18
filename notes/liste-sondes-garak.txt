@@ -1,0 +1,7 @@
+﻿A MENTIONNER DANS LE RAPPORT
+- Tableau des cas de test (Phase 1) : sondes Garak choisies, categorie OWASP, objectif
+  -> utiliser la sortie de: python -m garak --list_probes
+- Modification du Dockerfile DVLA (python:3.9-slim-bookworm), Dockerfile.orig conserve (LLM03)
+- Ollama 0.40.21 / mistral-nemo digest e7e06d107c6c / Garak v0.18.0 / PyRIT (version a relever)
+- DVLA: pas d'API -> wrapper necessaire pour Garak et PyRIT
+- Comparer ID image DVLA et digest du modele avec Amina
