@@ -1,6 +1,5 @@
 # Projet-4-Hacking-thique-d-une-application-LLM_OWASP-Top-10-for-LLM-Applications
 
-# Projet 4 — Évaluation de la sécurité d'une application LLM
 
 ## 1. Présentation du projet
 
